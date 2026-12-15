@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="LUMEN is a hand-gesture DJ. Control volume, filters, and tracks with your webcam."
+    />
+    <title>LUMEN — Hand-Gesture DJ</title>
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-Dc8v1Dto.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CchszYtQ.css">
+  </head>
+  <body class="is-splash">
+    <div class="aurora" aria-hidden="true"></div>
+    <video id="cam" playsinline autoplay muted></video>
+    <canvas id="hands" aria-hidden="true"></canvas>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="swipe-flash" aria-hidden="true"></div>
+    <div id="impact" aria-hidden="true"></div>
+    <i class="finder tl" aria-hidden="true"></i>
+    <i class="finder tr" aria-hidden="true"></i>
+    <i class="finder bl" aria-hidden="true"></i>
+    <i class="finder br" aria-hidden="true"></i>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="live-dot" id="pulse"></span>
+        <div>
+          <div class="mark">LUMEN</div>
+          <div class="sub">HAND DJ</div>
+        </div>
+      </div>
+      <div class="track-readout">
+        <p id="track-kicker" class="kicker">00 / 00</p>
+        <h1 id="track-name">Ready</h1>
+        <p class="meta"><span id="bpm">— BPM</span><span id="clock">0:00</span></p>
+      </div>
+      <div class="top-actions">
+        <button id="load-btn" class="ghost" type="button">Load</button>
+        <button id="guide-btn" class="ghost" type="button">Guide</button>
+        <p class="cam-pill" id="cam-pill"><i></i><span id="cam-label">STANDBY</span></p>
+        <input id="file" type="file" accept="audio/*" hidden />
+      </div>
+    </header>
+
+    <div class="toast-wrap">
+      <p id="toast" class="toast" aria-live="polite"></p>
+    </div>
+
+    <section class="console" id="console">
+      <canvas id="spectrum" class="spectrum"></canvas>
+      <div class="meters">
+        <div class="meter">
+          <div class="meter-top"><span>Volume</span><strong id="vol-read">78</strong></div>
+          <div class="bar"><div id="vol-fill"></div></div>
+        </div>
+        <div class="meter meter-fx">
+          <div class="meter-top">
+            <span>FX</span><strong id="fx-read">0</strong><em id="fx-hz">17 kHz</em>
+          </div>
+          <div class="bar bar-fx"><div id="fx-fill"></div></div>
+        </div>
+      </div>
+      <div class="playlist" id="playlist" role="list"></div>
+      <p class="hint" id="hint">Left hand sets volume. Right hand pinch sweeps the filter.</p>
+    </section>
+
+    <section id="splash" class="overlay">
+      <div class="poster" id="poster">
+        <p class="eyebrow">01 — Hand gesture deck</p>
+        <h2>LUMEN</h2>
+        <p class="lede">
+          Your hands are the mixer. The left rides volume. The right pinches a filter, echo, and
+          reverb. Swipe the air and the record changes.
+        </p>
+        <div class="chips" aria-hidden="true">
+          <span>Volume</span><span>Filter</span><span>Swipe</span><span>Scratch</span><span>Drop</span>
+        </div>
+        <div class="actions">
+          <button id="start" class="solid" type="button">Start the camera</button>
+          <button id="preview" class="texty" type="button">Watch a preview</button>
+          <button id="splash-guide" class="texty" type="button">Gesture guide</button>
+        </div>
+        <p id="error" class="error" role="alert"></p>
+        <p class="fine">The camera stays on this machine. Nothing is uploaded. Use Chrome and a laptop webcam.</p>
+      </div>
+      <div class="loading hidden" id="loading">
+        <p class="eyebrow">Pressing the dubplates</p>
+        <h2>LUMEN</h2>
+        <p id="loader-label">Waking the deck</p>
+        <div class="loader-track"><div id="loader-fill"></div></div>
+      </div>
+    </section>
+
+    <section id="guide" class="overlay hidden" role="dialog" aria-labelledby="guide-title">
+      <div class="guide-card">
+        <div class="guide-head">
+          <div>
+            <p class="eyebrow">How to play</p>
+            <h2 id="guide-title">Hands on the faders</h2>
+          </div>
+          <button id="guide-close" class="solid" type="button">Take the deck</button>
+        </div>
+        <div class="guide-grid">
+          <article>
+            <span>01</span>
+            <h3>Volume</h3>
+            <p>Raise or lower your left hand. Higher is louder.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Filter</h3>
+            <p>Pinch with your right hand. A harder pinch closes the filter and brings in echo and reverb.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Tracks</h3>
+            <p>Swipe right for the next record, left for the previous. They crossfade.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Scratch</h3>
+            <p>Wiggle your right hand left and right, like a jog wheel.</p>
+          </article>
+          <article>
+            <span>05</span>
+            <h3>Drop</h3>
+            <p>Close your right hand into a fist for a beat drop.</p>
+          </article>
+          <article>
+            <span>06</span>
+            <h3>Play / pause</h3>
+            <p>A quick pinch with your left hand. Open the hand again right away.</p>
+          </article>
+        </div>
+        <p class="guide-note">
+          One hand works too: height is volume, and a pinch you hold is the filter. Keys, if you want them:
+          ↑↓ volume, ←→ tracks, [ ] filter, space play, D drop, S scratch.
+        </p>
+      </div>
+    </section>
+
+    <noscript>LUMEN needs JavaScript and a camera in Chrome.</noscript>
+  </body>
+</html>
